@@ -45,7 +45,7 @@
 		"are-docs-informative": "^0.1.1",
 		"conventional-commit-types": "^3.0.0",
 		"conventional-commits-parser": "^7.1.2",
-		"is-comment-meaningless": "^0.2.0",
+		"is-comment-meaningless": "^0.3.0",
 		"lodash": "^4.18.1",
 		"markdown-it": "^15.0.0",
 		"markdownlint": "0.42.0",

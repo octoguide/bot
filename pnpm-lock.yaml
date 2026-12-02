@@ -207,8 +207,8 @@ importers:
         specifier: ^7.1.2
         version: 7.1.4
       is-comment-meaningless:
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -3200,9 +3200,9 @@ packages:
   is-alphanumerical@2.0.1:
     resolution: {integrity: sha512-hmbYhX/9MUMF5uh7tOXyK/n0ZvWpad5caBA17GsC6vyuCqaWliRG5K1qS9inmUhEMaOBIW7/whAnSwveW/LtZw==}
 
-  is-comment-meaningless@0.2.0:
-    resolution: {integrity: sha512-jZQGtaA7hy/skaJIcP2TbHTaUHJfWvPbh66wJbV/1G8tbkl4lsKa5/PainyN1J/Gi5vEcYInc3psqHahcqXW9w==}
-    engines: {node: '>=18.3.0'}
+  is-comment-meaningless@0.3.0:
+    resolution: {integrity: sha512-sLRPcckIF/RR+5Z3Hy+A7Z+aXZma1kLvRoaMQbJJaXgRgGOolUM9aZILkME3WRhUfsafMpc1EJ8iqC2kg49A0g==}
+    engines: {node: '>=18.12.0'}
 
   is-decimal@1.0.4:
     resolution: {integrity: sha512-RGdriMmQQvZ2aqaQq3awNA6dCGtKpiDFcOzrTWrDAT2MiWrKQVPmxLGHl7Y2nNu6led0kEyoX0enY0qXYsv9zw==}
@@ -7592,7 +7592,9 @@ snapshots:
       is-alphabetical: 2.0.1
       is-decimal: 2.0.1
 
-  is-comment-meaningless@0.2.0: {}
+  is-comment-meaningless@0.3.0:
+    dependencies:
+      are-docs-informative: 0.1.1
 
   is-decimal@1.0.4: {}
 
