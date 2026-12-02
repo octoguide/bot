@@ -29,11 +29,11 @@ jobs:
       - name: 🥚 Run Lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
-          lycheeVersion: nightly
           args: >-
             --config lychee-site.toml
             --root-dir "$(pwd)/dist-site" dist-site
             --cache 
+          lycheeVersion: nightly
   lint:
     name: Lint
     runs-on: ubuntu-latest
