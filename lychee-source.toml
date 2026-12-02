@@ -30,3 +30,5 @@ concurrency = 1
 concurrency = 1
 # Use a conservative baseline interval to reduce rate-limit responses.
 request_interval = "1s"
+# Host-specific accepted codes replace the defaults, so include them alongside 429.
+accept = ["100..=103", "200..=299", 429]
