@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.33.4](https://github.com/octoguide/bot/compare/0.33.3...0.33.4) (2026-12-02)
+
+### Bug Fixes
+
+- **deps:** update dependency is-comment-meaningless to ^0.3.0 ([#832](https://github.com/octoguide/bot/issues/832)) ([1e271b3](https://github.com/octoguide/bot/commit/1e271b3f10ad690656e52c1af0b25754f3e76cbf)), closes [#8203](https://github.com/octoguide/bot/issues/8203)
+
 ## [0.33.3](https://github.com/octoguide/bot/compare/0.33.2...0.33.3) (2026-11-25)
 
 ### Bug Fixes

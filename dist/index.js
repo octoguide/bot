@@ -48713,7 +48713,7 @@ module.exports = {
 
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _actions_github__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(5560);
-/* harmony import */ var _runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(617);
+/* harmony import */ var _runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(8089);
 
 
 await (0,_runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__/* .runOctoGuideAction */ .t)(_actions_github__WEBPACK_IMPORTED_MODULE_0__/* .context */ ._);
@@ -48723,7 +48723,7 @@ __webpack_async_result__();
 
 /***/ }),
 
-/***/ 617:
+/***/ 8089:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -57748,104 +57748,152 @@ function isRuleSkippedForEntity(entity, options) {
     return !!user && isRuleSkippedForUser(user, options);
 }
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/is-comment-meaningless@0.2.0/node_modules/is-comment-meaningless/lib/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/are-docs-informative@0.1.1/node_modules/are-docs-informative/lib/index.js
+
+const defaultAliases = {
+  a: ["an", "our"]
+};
+const defaultUselessWords = ["a", "an", "i", "in", "of", "re", "s", "the"];
+function areDocsInformative(docs, name, options = {}) {
+  const { aliases = defaultAliases, uselessWords = defaultUselessWords } = options;
+  const docsWords = new Set(splitTextIntoWords(docs));
+  const nameWords = splitTextIntoWords(name);
+  for (const nameWord of nameWords) {
+    docsWords.delete(nameWord);
+  }
+  for (const uselessWord of uselessWords) {
+    docsWords.delete(uselessWord);
+  }
+  return !!docsWords.size;
+  function normalizeWord(word) {
+    const wordLower = word.toLowerCase();
+    return aliases[wordLower] ?? wordLower;
+  }
+  function splitTextIntoWords(text) {
+    return (typeof text === "string" ? [text] : text).flatMap((name2) => {
+      return name2.replace(/[^\p{L}\p{N}_]+/gu, " ").replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").trim().split(" ");
+    }).flatMap(normalizeWord).filter(Boolean);
+  }
+}
+
+
+;// CONCATENATED MODULE: ./node_modules/.pnpm/is-comment-meaningless@0.3.0/node_modules/is-comment-meaningless/dist/index.js
+
+// src/index.ts
+const uselessWords = [
+	"a",
+	"an",
+	"and",
+	"i",
+	"in",
+	"of",
+	"on",
+	"please",
+	"pls",
+	"plz",
+	"re",
+	"s",
+	"the"
+];
 const knownMeaninglessPhrases = {
-  blank: /* @__PURE__ */ new Set(["", "wat", "what", "wut"]),
-  help: /* @__PURE__ */ new Set([
-    "any idea",
-    "did anybody get this to work",
-    "help",
-    "help me",
-    "im stuck",
-    "i m stuck",
-    "need help",
-    "stuck",
-    "what do i do"
-  ]),
-  sentiment: /* @__PURE__ */ new Set([
-    "",
-    "- 1",
-    "-1",
-    "+ 1",
-    "+1",
-    "100%",
-    "+",
-    "+ !",
-    "-",
-    "- !",
-    "\u{1F440}",
-    "\u{1F44D}",
-    "\u{1F44E}",
-    "\u{1F4A9}",
-    "\u{1F4AF}",
-    "\u{1F595}",
-    "\u{1F64F}",
-    "and for me",
-    "and for us",
-    "ditto",
-    "followed",
-    "following",
-    "i am also seeing this",
-    "i m also seeing this",
-    "im also seeing this",
-    "just came here to say this",
-    "me too",
-    "minus one",
-    "plus one",
-    "same",
-    "same here",
-    "same issue",
-    "subscribe",
-    "subscribed",
-    "this",
-    "us too",
-    "yes"
-  ]),
-  update: /* @__PURE__ */ new Set([
-    "any news",
-    "anyone",
-    "anyone else",
-    "any progress",
-    "any update",
-    "any update on the bug",
-    "any update on this",
-    "any update on this bug",
-    "bump",
-    "eta",
-    "is there any news",
-    "is there any progress",
-    "is there any timeline",
-    "is there any timeline for this",
-    "is there any update",
-    "is there a timeline for this",
-    "is this broken",
-    "is this fixed",
-    "is this still broken",
-    "is this still not fixed",
-    "looking forward to it",
-    "looking forward to this",
-    "ping",
-    "up",
-    "update",
-    "wondering if there's any news on this"
-  ])
+	blank: /* @__PURE__ */ new Set([
+		"",
+		"wat",
+		"what",
+		"wut"
+	]),
+	help: /* @__PURE__ */ new Set([
+		"any idea",
+		"did anybody get this to work",
+		"help",
+		"help me",
+		"im stuck",
+		"i m stuck",
+		"need help",
+		"stuck",
+		"what do i do"
+	]),
+	sentiment: /* @__PURE__ */ new Set([
+		"",
+		"- 1",
+		"-1",
+		"+ 1",
+		"+1",
+		"100%",
+		"+",
+		"+ !",
+		"-",
+		"- !",
+		"👀",
+		"👍",
+		"👎",
+		"💩",
+		"💯",
+		"🖕",
+		"🙏",
+		"and for me",
+		"and for us",
+		"ditto",
+		"followed",
+		"following",
+		"i am also seeing this",
+		"i m also seeing this",
+		"im also seeing this",
+		"just came here to say this",
+		"me too",
+		"minus one",
+		"plus one",
+		"same",
+		"same here",
+		"same issue",
+		"subscribe",
+		"subscribed",
+		"this",
+		"us too",
+		"yes"
+	]),
+	update: /* @__PURE__ */ new Set([
+		"any news",
+		"anyone",
+		"anyone else",
+		"any progress",
+		"any update",
+		"any update on the bug",
+		"any update on this",
+		"any update on this bug",
+		"bump",
+		"eta",
+		"is there any news",
+		"is there any progress",
+		"is there any timeline",
+		"is there any timeline for this",
+		"is there any update",
+		"is there a timeline for this",
+		"is this broken",
+		"is this fixed",
+		"is this still broken",
+		"is this still not fixed",
+		"looking forward to it",
+		"looking forward to this",
+		"ping",
+		"up",
+		"update",
+		"wondering if there's any news on this"
+	])
 };
 function isCommentMeaningless(raw) {
-  const trimmed = raw.trim().replace(/[\u{1F3FB}-\u{1F3FF}]/gu, "");
-  for (const [reason, phrases] of Object.entries(knownMeaninglessPhrases)) {
-    if (phrases.has(trimmed)) {
-      return reason;
-    }
-  }
-  const normalized = raw.replaceAll(/[^a-z1\-+]+/gi, " ").toLowerCase().replaceAll(/\s*(?:please|pls|plz)\s*/g, "").trim();
-  if (normalized !== trimmed) {
-    for (const [reason, phrases] of Object.entries(knownMeaninglessPhrases)) {
-      if (phrases.has(normalized) || phrases.has(trimmed)) {
-        return reason;
-      }
-    }
-  }
-  return false;
+	const trimmed = raw.trim().replace(/[\u{1F3FB}-\u{1F3FF}]/gu, "");
+	for (const [reason, phrases] of Object.entries(knownMeaninglessPhrases)) if (phrases.has(trimmed)) return reason;
+	const normalized = raw.replaceAll(/[^a-z1\-+]+/gi, " ").toLowerCase().trim();
+	if (normalized !== trimmed) {
+		for (const [reason, phrases] of Object.entries(knownMeaninglessPhrases)) if (phrases.has(normalized)) return reason;
+	}
+	const lowercased = trimmed.toLowerCase();
+	for (const [reason, phrases] of Object.entries(knownMeaninglessPhrases)) for (const phrase of phrases) if (!areDocsInformative(lowercased, phrase, {
+		aliases: {},
+		uselessWords
+	})) return reason;
+	return false;
 }
 
 
@@ -93828,35 +93876,6 @@ const ruleDescriptions = {
     "no-default-alt-text": "The following image seems to have default alt text, rather than something informative:",
     "no-empty-alt-text": "The following image is missing alt text:",
 };
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/are-docs-informative@0.1.1/node_modules/are-docs-informative/lib/index.js
-
-const defaultAliases = {
-  a: ["an", "our"]
-};
-const defaultUselessWords = ["a", "an", "i", "in", "of", "re", "s", "the"];
-function areDocsInformative(docs, name, options = {}) {
-  const { aliases = defaultAliases, uselessWords = defaultUselessWords } = options;
-  const docsWords = new Set(splitTextIntoWords(docs));
-  const nameWords = splitTextIntoWords(name);
-  for (const nameWord of nameWords) {
-    docsWords.delete(nameWord);
-  }
-  for (const uselessWord of uselessWords) {
-    docsWords.delete(uselessWord);
-  }
-  return !!docsWords.size;
-  function normalizeWord(word) {
-    const wordLower = word.toLowerCase();
-    return aliases[wordLower] ?? wordLower;
-  }
-  function splitTextIntoWords(text) {
-    return (typeof text === "string" ? [text] : text).flatMap((name2) => {
-      return name2.replace(/[^\p{L}\p{N}_]+/gu, " ").replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").trim().split(" ");
-    }).flatMap(normalizeWord).filter(Boolean);
-  }
-}
-
 
 ;// CONCATENATED MODULE: ./src/action/findTemplateTitles.ts
 /**
