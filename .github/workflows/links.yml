@@ -19,6 +19,7 @@ jobs:
           args: >-
             --config lychee-source.toml .
             --cache
+          lycheeVersion: nightly
       - if: always() && steps.lychee.outputs.exit_code != 0
         name: 📝 Create Issue From Report
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6

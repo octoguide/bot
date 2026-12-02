@@ -33,6 +33,7 @@ jobs:
             --config lychee-site.toml
             --root-dir "$(pwd)/dist-site" dist-site
             --cache 
+          lycheeVersion: nightly
   lint:
     name: Lint
     runs-on: ubuntu-latest
