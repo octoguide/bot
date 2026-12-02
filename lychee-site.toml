@@ -13,3 +13,5 @@ exclude = [
 [hosts."npmx.dev"]
 # Overwrite `host_concurrency` for this npmx host
 concurrency = 1
+# Use a conservative baseline interval to reduce rate-limit responses.
+request_interval = "1s"
