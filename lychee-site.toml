@@ -1,5 +1,6 @@
 no_progress = true
 verbose = "info"
+max_cache_age = "2d"
 
 extensions = ["html"]
 index_files = ["index.html"]
@@ -10,6 +11,10 @@ exclude = [
 ]
 
 # Customize hosts
+[hosts."github.com"]
+# Overwrite `host_concurrency` for this GitHub host
+concurrency = 1
+
 [hosts."npmx.dev"]
 # Overwrite `host_concurrency` for this npmx host
 concurrency = 1

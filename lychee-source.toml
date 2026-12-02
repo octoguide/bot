@@ -1,5 +1,6 @@
 verbose = "info"
 no_progress = true
+max_cache_age = "2d"
 
 # Base URL or website root directory to check relative URLs.
 base_url = "https://octo.guide/"
@@ -20,6 +21,10 @@ exclude = [
 ]
 
 # Customize hosts
+[hosts."github.com"]
+# Overwrite `host_concurrency` for this GitHub host
+concurrency = 1
+
 [hosts."npmx.dev"]
 # Overwrite `host_concurrency` for this npmx host
 concurrency = 1
