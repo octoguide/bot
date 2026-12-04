@@ -7,7 +7,13 @@ import { parseIncludeAssociations } from "./parseIncludeAssociations.ts";
 import { parseRules } from "./parseRules.ts";
 
 export function collectSettings(): Settings {
-	const config = core.getInput("config") || "recommended";
+	const config = core.getInput("config");
+	if (!config) {
+		throw new Error(
+			"Missing required `config` input for OctoGuide/bot. Set `with.config` to 'recommended', 'strict', or 'none'. See https://octo.guide/get-started#config.",
+		);
+	}
+
 	if (!isKnownConfig(config)) {
 		throw new Error(`Unknown config provided: ${config}`);
 	}
