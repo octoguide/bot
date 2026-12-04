@@ -11,9 +11,8 @@ inputs:
     description: Custom header text for OctoGuide bot comments.
     required: false
   config:
-    default: recommended
-    description: Which config to use, as 'recommended' (default), 'strict', or 'none'.
-    required: false
+    description: Which config to use, as 'recommended', 'strict', or 'none'.
+    required: true
   github-token:
     description: GitHub token (PAT) with repo and workflow permissions.
     required: false

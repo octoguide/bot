@@ -49,8 +49,8 @@ OctoGuide should post a response within 10-15 seconds.
 
 ### `config`
 
-OctoGuide by default enables a _recommended_ set of rules.
-You can extend it to use a _strict_ superset by adding `config: strict` to the action's `with`:
+The action requires a `config` input to select a preset set of rules.
+Use `config: strict` for a _strict_ superset of _recommended_:
 
 <Code
 	code={getStartedStrict}
@@ -61,7 +61,7 @@ You can extend it to use a _strict_ superset by adding `config: strict` to the a
 
 The _strict_ config includes all rules from _recommended_ plus more rules that enforce more opinionated practices.
 
-You can also use no config by setting `config: none` in the action's `with`:
+Or use `config: none` to start with no preset rules:
 
 <Code
 	code={getStartedNone}
@@ -71,6 +71,11 @@ You can also use no config by setting `config: none` in the action's `with`:
 />
 
 The _none_ config includes no rules. Only rules explicitly enabled in the config will be enforced.
+
+:::caution[Upgrading]
+Workflows that previously omitted `config` must add `config: recommended` to keep their existing behavior.
+To run only explicitly enabled rules instead, use `config: none`.
+:::
 
 See [Preset Configs](/configs) for more information on preset configs and their rules.
 
