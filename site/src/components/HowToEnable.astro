@@ -19,16 +19,14 @@ const { config } = getRule(ruleName).about;
 </p>
 {config === "recommended" ? (
 	<p>
-		This rule is enabled by default as part of the{" "}
-		<a href="/configs">recommended config</a>.
+		This rule is included in the <a href="/configs">recommended config</a>.
 	</p>
 ) : (
 	<>
 		<p>
 			{config === "strict" ? (
 				<>
-					This rule is included in the <a href="/configs">strict config</a>,
-					which isn't enabled by default.
+					This rule is included in the <a href="/configs">strict config</a>.
 				</>
 			) : (
 				"This rule isn't included in any preset config."
