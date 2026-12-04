@@ -609,34 +609,34 @@ describe("runOctoGuideAction", () => {
 		});
 	});
 
-	it("should fall back to recommended config when input is empty", async () => {
-		createMockActionInputs({ config: "" }); // Empty string should fall back to "recommended"
-		createMinimalRuleExecution();
+	it.each(["opened", "deleted"])(
+		"should reject an empty config for %s events",
+		async (action) => {
+			createMockActionInputs({ config: "" });
 
-		await runOctoGuideAction(createMockContext(createMockPayload()));
+			await expect(
+				runOctoGuideAction(createMockContext(createMockPayload({ action }))),
+			).rejects.toThrow("Missing required `config` input for OctoGuide/bot");
+			expect(mockRunOctoGuideRules).not.toHaveBeenCalled();
+			expect(mockRunCommentCleanup).not.toHaveBeenCalled();
+		},
+	);
 
-		expect(mockRunOctoGuideRules).toHaveBeenCalledWith({
-			auth: "mock-token",
-			entity: {
-				data: { html_url: "https://github.com/test/repo/issues/1", number: 1 },
-				number: 1,
-				type: "issue",
-			},
-			settings: {
-				comments: {
-					footer:
-						"🗺️ This message was posted automatically by [OctoGuide](https://octo.guide): a bot for GitHub repository best practices.",
-					header: "",
-				},
-				config: "recommended",
-				options: {
-					"include-ais": false,
-					"include-associations": [],
-					"include-bots": false,
-				},
-				rules: {},
-			},
-		});
+	it("should reject an empty config even when the payload has no action or target", async () => {
+		createMockActionInputs({ config: "" });
+
+		await expect(runOctoGuideAction(createMockContext({}))).rejects.toThrow(
+			"Missing required `config` input for OctoGuide/bot",
+		);
+		expect(mockRunOctoGuideRules).not.toHaveBeenCalled();
+	});
+
+	it("should skip a payload with no action when config is provided", async () => {
+		createMockActionInputs();
+		await runOctoGuideAction(createMockContext({}));
+
+		expect(mockRunOctoGuideRules).not.toHaveBeenCalled();
+		expect(mockRunCommentCleanup).not.toHaveBeenCalled();
 	});
 
 	it("should use the default footer comment when no footer is specified in config", async () => {
