@@ -38,11 +38,64 @@ Add the following `.github/workflows/octoguide.yml` file to get started:
 	title=".github/workflows/octoguide.yml"
 />
 
-Once you've created that `.yml` file, congrats!
-OctoGuide should be enabled on your repository.
+### Allowing pull request events
+
+GitHub blocks `pull_request_target` by default in public repositories unless an Actions event policy allows it.
+OctoGuide needs that event (rather than `pull_request`) so it can comment on pull requests from forks.
+Private and internal repositories usually don't need this.
+
+If your public repository needs pull request checks, a repository admin can create a [workflow execution policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) for `.github/workflows/octoguide.yml` that allows the events in the workflow's `on:` block.
+Here's an example policy you can import and adjust:
+
+```json title="OctoGuide_Action_Enforcement_Policy.json"
+{
+	"name": "OctoGuide Action Enforcement Policy",
+	"target": "actions",
+	"enforcement": "active",
+	"conditions": {
+		"workflow_path": {
+			"exclude": [],
+			"include": [".github/workflows/octoguide.yml"]
+		}
+	},
+	"rules": [
+		{
+			"type": "restrict_action_events",
+			"parameters": {
+				"allowed_events": [
+					"discussion",
+					"discussion_comment",
+					"issue_comment",
+					"issues",
+					"pull_request_review_comment",
+					"pull_request_target"
+				]
+			}
+		}
+	],
+	"bypass_actors": []
+}
+```
+
+If it's still blocked, an organization or enterprise policy may apply, so an admin would need to allow these events for the workflow.
+See also GitHub's [`pull_request_target` default policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+
+:::caution
+`pull_request_target` runs with elevated trust.
+Do not modify this workflow to check out and execute code from an untrusted pull request, or expose secrets to untrusted code.
+See GitHub's [security guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+:::
+
+Don't need pull request checks? Just remove `pull_request_target` from the workflow.
+Comments, discussions, and issues will keep working.
+
+### Test It Out
+
+Once you've created the `.yml` file and configured any required policy, congrats!
+OctoGuide should be enabled for the configured events.
 👏
 
-To test it out, try adding a comment with just the text _"+1"_ on an existing issue.
+Try adding a comment with just the text _"+1"_ on an existing issue.
 OctoGuide should post a response within 10-15 seconds.
 
 ## Configuration
