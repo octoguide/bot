@@ -1,6 +1,6 @@
 import { areDocsInformative } from "are-docs-informative";
 
-import type { TemplatedEntityType } from "../action/findTemplateTitles.ts";
+import type { TemplatedEntityType } from "../action/findTemplateFiles.ts";
 import type {
 	DiscussionEntity,
 	IssueEntity,

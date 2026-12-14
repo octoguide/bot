@@ -3,10 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocatedOctokit } from "../types/octokit.ts";
 
 import {
-	findTemplateTitles,
 	ISSUE_TEMPLATE_PATHS,
 	TEMPLATE_LOCATIONS,
-} from "./findTemplateTitles.ts";
+} from "./findTemplateFiles.ts";
+import { findTemplateTitles } from "./findTemplateTitles.ts";
 
 const graphqlMock = vi.fn();
 
