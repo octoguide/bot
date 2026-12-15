@@ -37,7 +37,12 @@ Which [preset config](/configs) to use, as either:
 
 - `recommended` _(default)_
 - `strict`
+- `none`
 
 ```shell
 npx octoguide OctoGuide/bot/issues/19 --config strict
 ```
+
+:::note
+Unlike the GitHub Action, where [`config`](/get-started#config) is a required input, the CLI uses `recommended` when `--config` is omitted.
+:::
