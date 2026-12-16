@@ -8,7 +8,7 @@ runs:
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         cache: pnpm
-        node-version: 26.14.0
+        node-version: 26.15.0
     - run: pnpm install --frozen-lockfile
       shell: bash
   using: composite
