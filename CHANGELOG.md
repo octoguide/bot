@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.33.5](https://github.com/octoguide/bot/compare/0.33.4...0.33.5) (2026-12-17)
+
+### Bug Fixes
+
+- **deps:** update dependency astro to v7.5.0 ([#881](https://github.com/octoguide/bot/issues/881)) ([ab5f5f5](https://github.com/octoguide/bot/commit/ab5f5f575c6881c960227f9d5e23ccf829e3b3e5))
+
 ## [0.33.4](https://github.com/octoguide/bot/compare/0.33.3...0.33.4) (2026-12-02)
 
 ### Bug Fixes
