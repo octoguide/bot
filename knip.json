@@ -1,11 +1,10 @@
 {
-	"$schema": "https://unpkg.com/knip@5/schema.json",
+	"$schema": "./node_modules/knip/schema.json",
 	"treatConfigHintsAsErrors": true,
 	"ignoreExportsUsedInFile": { "interface": true, "type": true },
 	"workspaces": {
 		".": {
-			"entry": ["src/action/index.ts", "src/cli.ts", "src/**/*.test.*"],
-			"ignore": ["dist/index.js"]
+			"entry": ["src/action/index.ts", "src/cli.ts", "src/**/*.test.*"]
 		},
 		"site": {}
 	}

@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.33.4](https://github.com/octoguide/bot/compare/0.33.3...0.33.4) (2026-12-02)
+
+### Bug Fixes
+
+- **deps:** update dependency is-comment-meaningless to ^0.3.0 ([#832](https://github.com/octoguide/bot/issues/832)) ([1e271b3](https://github.com/octoguide/bot/commit/1e271b3f10ad690656e52c1af0b25754f3e76cbf)), closes [#8203](https://github.com/octoguide/bot/issues/8203)
+
+## [0.33.3](https://github.com/octoguide/bot/compare/0.33.2...0.33.3) (2026-11-25)
+
+### Bug Fixes
+
+- **deps:** update dependency markdown-it to v15 ([#635](https://github.com/octoguide/bot/issues/635)) ([d6ec43e](https://github.com/octoguide/bot/commit/d6ec43ea5a3fc545affac149dbd2578f2b7e27e1))
+
+## [0.33.2](https://github.com/octoguide/bot/compare/0.33.1...0.33.2) (2026-11-21)
+
+### Bug Fixes
+
+- **deps:** update dependency @astrojs/starlight to v0.43.1 ([#796](https://github.com/octoguide/bot/issues/796)) ([c664fa5](https://github.com/octoguide/bot/commit/c664fa56d17de320725b1e528f4ef6ad9a9d3d2c)), closes [#8203](https://github.com/octoguide/bot/issues/8203)
+
 ## [0.33.1](https://github.com/octoguide/bot/compare/0.33.0...0.33.1) (2026-11-09)
 
 ### Bug Fixes
@@ -269,7 +287,9 @@
 - add config for include-associations ([#327](https://github.com/OctoGuide/bot/pull/327)) ([9cf55bb](https://github.com/OctoGuide/bot/commit/9cf55bb60bce685826cf189ba796a9d52a3fdf04)), closes [#324](https://github.com/OctoGuide/bot/issues/324) [#21](https://github.com/OctoGuide/bot/issues/21)
 - add config for include-bots ([#315](https://github.com/OctoGuide/bot/pull/315)) ([cf0f5f3](https://github.com/OctoGuide/bot/commit/cf0f5f385e7ba2abdf1da77d0640ffe8a61fa293)), closes [#313](https://github.com/OctoGuide/bot/issues/313)
 
-## [0.17.0](https://github.com/OctoGuide/bot/compare/0.16.0...0.17.0) (2025-11-05)
+## 0.17.0 (2025-11-05)
+
+This was not published as a Github Release, its changes are included in 0.18.0.
 
 - feat: add config for include-associations ([#327](https://github.com/OctoGuide/bot/pull/327))
 

@@ -34,7 +34,7 @@
       "login": "azat-io",
       "name": "Azat S.",
       "avatar_url": "https://avatars.githubusercontent.com/u/5698350?v=4",
-      "profile": "http://azat.io",
+      "profile": "https://azat.io",
       "contributions": [
         "bug",
         "code",
@@ -98,7 +98,7 @@
       "login": "lishaduck",
       "name": "Eli",
       "avatar_url": "https://avatars.githubusercontent.com/u/88557639?v=4",
-      "profile": "http://lishaduck.github.io",
+      "profile": "https://lishaduck.github.io",
       "contributions": [
         "bug",
         "code",
@@ -112,6 +112,15 @@
       "profile": "https://github.com/michaelfaith",
       "contributions": [
         "ideas",
+        "bug"
+      ]
+    },
+    {
+      "login": "mchisolm0",
+      "name": "Matthew Chisolm",
+      "avatar_url": "https://avatars.githubusercontent.com/u/39521893?v=4",
+      "profile": "https://github.com/mchisolm0",
+      "contributions": [
         "bug"
       ]
     }
