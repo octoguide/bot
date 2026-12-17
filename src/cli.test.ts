@@ -54,6 +54,21 @@ describe(cli, () => {
 		expect(mockRunOctoGuideRules).not.toHaveBeenCalled();
 	});
 
+	it("prints an error and sets exitCode when multiple entity urls are provided", async () => {
+		const spies = spyOnConsole();
+
+		await cli("github.com/a", "github.com/b");
+
+		expect(spies.error).toHaveBeenCalledWith(
+			[
+				"Please provide only one url.",
+				"Run 'octoguide --help' for usage.",
+			].join("\n"),
+		);
+		expect(process.exitCode).toBe(1);
+		expect(mockRunOctoGuideRules).not.toHaveBeenCalled();
+	});
+
 	it("prints an error listing valid configs when an unknown config is provided", async () => {
 		const spies = spyOnConsole();
 

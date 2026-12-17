@@ -29,8 +29,8 @@ const settings = {
 	positionals: z
 		.array(z.string())
 		.min(1, "Please provide a url, like 'npx octoguide github.com/...'")
+		.max(1, "Please provide only one url.")
 		.meta({ placeholder: "url" }),
-	positionalsUsage: "<url>",
 };
 
 /**
