@@ -1,4 +1,5 @@
 import { commentMeaningful } from "./commentMeaningful.ts";
+import { issueRequiredFieldsContent } from "./issueRequiredFieldsContent.ts";
 import { prAutomationDetected } from "./prAutomationDetected.ts";
 import { prBodyDescriptive } from "./prBodyDescriptive.ts";
 import { prBranchNonDefault } from "./prBranchNonDefault.ts";
@@ -11,6 +12,7 @@ import { titleMeaningful } from "./titleMeaningful.ts";
 
 export const allRules = [
 	commentMeaningful,
+	issueRequiredFieldsContent,
 	prAutomationDetected,
 	prBranchNonDefault,
 	prBodyDescriptive,

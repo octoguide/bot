@@ -1,65 +1,7 @@
 import type { LocatedOctokit } from "../types/octokit.ts";
+import type { TemplatedEntityType } from "./findTemplateFiles.ts";
 
-/**
- * Paths where a single GitHub issue template might be located according to GitHub documentation.
- * @see https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates#pull-request-templates
- */
-export const ISSUE_TEMPLATE_PATHS = [
-	".github/ISSUE_TEMPLATE.md",
-	".github/issue_template.md",
-	"docs/ISSUE_TEMPLATE.md",
-	"docs/issue_template.md",
-	"ISSUE_TEMPLATE.md",
-	"issue_template.md",
-];
-
-/**
- * Where each kind of entity's templates live.
- * Discussions only support category forms in a directory, not a single root file.
- * @see https://docs.github.com/en/discussions/managing-discussions-for-your-community/creating-discussion-category-forms
- */
-export const TEMPLATE_LOCATIONS = {
-	discussion: {
-		directory: ".github/DISCUSSION_TEMPLATE",
-		paths: [],
-	},
-	issue: {
-		directory: ".github/ISSUE_TEMPLATE",
-		paths: ISSUE_TEMPLATE_PATHS,
-	},
-} satisfies Record<string, TemplateLocation>;
-
-export type TemplatedEntityType = keyof typeof TEMPLATE_LOCATIONS;
-
-interface GraphQLBlobObject {
-	text?: string;
-}
-
-interface GraphQLEntry {
-	name: string;
-	object?: GraphQLBlobObject | null;
-	type: string;
-}
-
-interface GraphQLRepositoryObject {
-	[key: `file${number}`]: GraphQLBlobObject | null;
-	templateDir?: GraphQLTreeObject | null;
-}
-
-interface GraphQLResponse {
-	repository: GraphQLRepositoryObject | null;
-}
-
-interface GraphQLTreeObject {
-	entries?: GraphQLEntry[];
-}
-
-interface TemplateLocation {
-	directory: string;
-	paths: readonly string[];
-}
-
-const TEMPLATE_EXTENSIONS = [".md", ".yaml", ".yml"];
+import { findTemplateFiles } from "./findTemplateFiles.ts";
 
 /**
  * Collects the default (pre-filled) titles of a repository's templates.
@@ -69,76 +11,10 @@ export async function findTemplateTitles(
 	octokit: LocatedOctokit,
 	entityType: TemplatedEntityType,
 ): Promise<string[]> {
-	const { directory, paths } = TEMPLATE_LOCATIONS[entityType];
+	const files = await findTemplateFiles(octokit, entityType);
 
-	const fileQueries = paths
-		.map(
-			(path, index) => `
-		file${index}: object(expression: "HEAD:${path}") {
-			... on Blob {
-				text
-			}
-		}`,
-		)
-		.join("\n");
-
-	const fullQuery = `
-		query($owner: String!, $repo: String!) {
-			repository(owner: $owner, name: $repo) {
-				${fileQueries}
-				templateDir: object(expression: "HEAD:${directory}") {
-					... on Tree {
-						entries {
-							name
-							type
-							object {
-								... on Blob {
-									text
-								}
-							}
-						}
-					}
-				}
-			}
-		}`;
-
-	let graphqlResponse: GraphQLResponse;
-
-	try {
-		graphqlResponse = await octokit.graphql<GraphQLResponse>(fullQuery);
-	} catch (error) {
-		console.error(
-			`Error fetching ${entityType} templates with GraphQL:`,
-			error,
-		);
-		return [];
-	}
-
-	if (!graphqlResponse.repository) {
-		return [];
-	}
-
-	const contents: string[] = [];
-
-	for (let i = 0; i < paths.length; i += 1) {
-		const fileData = graphqlResponse.repository[`file${i}`];
-		if (typeof fileData?.text === "string") {
-			contents.push(fileData.text);
-		}
-	}
-
-	for (const entry of graphqlResponse.repository.templateDir?.entries ?? []) {
-		if (
-			entry.type === "blob" &&
-			TEMPLATE_EXTENSIONS.some((extension) => entry.name.endsWith(extension)) &&
-			typeof entry.object?.text === "string"
-		) {
-			contents.push(entry.object.text);
-		}
-	}
-
-	return contents
-		.map(parseTemplateTitle)
+	return files
+		.map((file) => parseTemplateTitle(file.contents))
 		.filter((title): title is string => title !== undefined);
 }
 

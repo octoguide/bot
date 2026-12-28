@@ -1,0 +1,139 @@
+---
+description: "Issues created from issue forms should fill out required fields with real content"
+title: "issue-required-fields-content"
+---
+
+import { Code } from "@astrojs/starlight/components";
+
+import { getRuleWithOptions } from "../../../data/yml.ts";
+import OctoGuideGitHubComment from "../../../components/OctoGuideGitHubComment.astro";
+import IncludedIn from "../../../components/IncludedIn.astro";
+import HowToEnable from "../../../components/HowToEnable.astro";
+
+<IncludedIn rule="issue-required-fields-content" />
+
+This repository's issue forms mark some fields as required because maintainers need that information to understand and act on issues.
+Filling them with placeholder text such as "." or "N/A", or leaving their default text as-is, makes the issue much harder to triage.
+
+[Issue forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) can mark fields as required with `validations.required: true`.
+GitHub only checks that those fields aren't empty, and only in public repositories.
+This rule checks what was actually entered into them.
+
+## Checks
+
+For each field of the issue form an issue was created from, this rule reports:
+
+- Required fields that are empty, or were emptied by editing the issue
+- Required text fields whose text is still the template's default `value` or `placeholder`
+- Required text fields that contain no words beyond the field's label and common filler, such as `.`, `-`, `N/A`, or `TBD`
+- Required checkboxes that aren't checked
+- Fields that don't match a [`pattern` option](#options), if configured
+
+For example, given this issue form field:
+
+```yml title=".github/ISSUE_TEMPLATE/01-bug.yml"
+- type: input
+  id: playground-link
+  attributes:
+    label: Playground Link
+  validations:
+    required: true
+```
+
+```plaintext
+.                                       ❌ no information
+N/A                                     ❌ no information
+Playground link: n/a                    ❌ nothing beyond the field's label
+https://example.com/play#code=abc123    ✅
+```
+
+### Finding the Issue Form
+
+GitHub doesn't record which form an issue was created from.
+This rule compares the `### ` headings in the issue's body against the labels of each form in `.github/ISSUE_TEMPLATE/`, and picks the form whose labels most closely match.
+If two forms match equally well, the form whose `labels` are all on the issue wins, then the form whose default `title` shares the longest start with the issue's title.
+
+The rule doesn't report anything if:
+
+- The issue isn't open
+- The repository has no issue forms (Markdown issue templates aren't checked)
+- No single form clearly matches the issue's body
+
+### Changed Forms
+
+Issue forms can change after issues are created from them.
+To avoid reporting on older issues edited later, this rule skips any field or checkbox that's in the form but missing from the issue's body.
+Fields are only checked if their `### ` heading is in the body.
+
+## Options
+
+This rule accepts a `fields` [rule option](/get-started#rule-options): an object keyed by issue form field `id`.
+Each field's options apply to fields with that `id` in any issue form, and may contain:
+
+- `allow-default`: `true` to allow a required field to be left as its default `value`, for fields whose default is itself a valid answer
+- `pattern`: a regular expression that the field's text must match, if the field isn't empty
+  - Text rendered as a code block with `render` is matched without its surrounding code fence
+- `pattern-error`: a sentence describing `pattern` to report in place of the pattern itself
+
+For example, this configuration asks that a `playground-link` field contain a link to a specific playground, and allows a `repro-steps` field's default steps:
+
+<Code
+	code={getRuleWithOptions("issue-required-fields-content", {
+		fields: {
+			"playground-link": {
+				pattern: "https://example\\.com/play/?#",
+				"pattern-error":
+					"Playground links should be example.com/play URLs. If the playground can't reproduce the bug, please use the complex bug template instead.",
+			},
+			"repro-steps": {
+				"allow-default": true,
+			},
+		},
+	})}
+	meta="lang=yml"
+	lang="diff"
+	title=".github/workflows/octoguide.yml"
+/>
+
+:::tip
+Fields are only checked for content if they're required in their issue form.
+If an optional field should never be left as its default text, consider marking it as required in the form.
+:::
+
+## Examples
+
+Issue with a required field filled with filler text:
+
+<OctoGuideGitHubComment rule="issue-required-fields-content">
+This issue's required "Playground Link" field doesn't contain any information.
+
+<blockquote>N/A</blockquote>
+
+This repository's issue forms mark some fields as required because maintainers need that information to understand and act on issues.
+Filling them with placeholder text such as "." or "N/A", or leaving their default text as-is, makes the issue much harder to triage.
+To resolve this report, edit the issue to fill out the "Playground Link" field.
+If the field doesn't apply to this issue, another issue template might be a better fit.
+
+</OctoGuideGitHubComment>
+
+Issue with a required field left as its default value:
+
+<OctoGuideGitHubComment rule="issue-required-fields-content">
+This issue's required "ESLint Config" field still contains the template's default text.
+
+This repository's issue forms mark some fields as required because maintainers need that information to understand and act on issues.
+Filling them with placeholder text such as "." or "N/A", or leaving their default text as-is, makes the issue much harder to triage.
+To resolve this report, edit the issue to replace the "ESLint Config" field's text with information about this issue.
+
+</OctoGuideGitHubComment>
+
+## How to Enable
+
+<HowToEnable rule="issue-required-fields-content" />
+
+## See More
+
+- [GitHub Docs: Syntax for issue forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)
+- [GitHub Docs: Syntax for GitHub's form schema](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema)
+- [Rule source](https://github.com/OctoGuide/bot/blob/main/src/rules/issueRequiredFieldsContent.ts)
+- [Rule tests](https://github.com/OctoGuide/bot/blob/main/src/rules/issueRequiredFieldsContent.test.ts)
