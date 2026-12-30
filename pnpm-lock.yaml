@@ -295,8 +295,8 @@ importers:
         specifier: 3.10.0
         version: 3.10.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       knip:
-        specifier: 6.57.0
-        version: 6.57.0(@clack/prompts@1.9.0)
+        specifier: 6.58.0
+        version: 6.58.0
       lefthook:
         specifier: 2.3.1
         version: 2.3.1
@@ -3058,8 +3058,8 @@ packages:
     resolution: {integrity: sha512-Wp1zXWPVUPBmfoa3Cqc9ctaKuzKAV6uLstRqlR56kSjplf5uAce+qeyYym7F+PHbGTk+tCEdkCW6RD7DX/gBZw==}
     engines: {node: '>=20'}
 
-  formatly@0.12.3:
-    resolution: {integrity: sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w==}
+  formatly@0.14.0:
+    resolution: {integrity: sha512-u0TAvQ2eDBofHhrvHVmNkxDeOwk6vlrchZIqGD5ZSaos6d3jzvavgcfec9GAcOLucscCK5qBG/7DDHZ7g1q8ig==}
     engines: {node: ^20.12.0 || >=22}
     hasBin: true
 
@@ -3080,8 +3080,8 @@ packages:
     resolution: {integrity: sha512-vcGCRhKNOOynlxi7j3dOrkCkxG1rxt/IbmZY9A+xXMhRAUMeIA5T4Fn0LTaPXfQWdUkOcc3DBWDvcc6dmnxmYw==}
     engines: {node: '>=18'}
 
-  get-tsconfig@4.14.7:
-    resolution: {integrity: sha512-uT5DTS9DxGH3MRSl+tqgUAeHHOG9eiJQQS6U3fWoP3W2o3qeo8EZTGXVy97+/0RGZTykasxCr2coaVs/vGsujA==}
+  get-tsconfig@4.14.8:
+    resolution: {integrity: sha512-aqQA2jGYL4N1yJe7hVWK/XqClvOfnRf5xfUU/cvML3TSVv57LBHrpJmFjnH/6WjNYY8K94nwD51VdtpSmIAfLg==}
 
   get-tsconfig@5.0.0-beta.6:
     resolution: {integrity: sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==}
@@ -3406,8 +3406,8 @@ packages:
     resolution: {integrity: sha512-dhG34DXATL5hSxJbIexCft8FChFXtmskoZYnoPWjXQuebWYCNkVeV3KkGegCK9CP1oswI/vQibS2GY7Em/sJJA==}
     engines: {node: '>= 8'}
 
-  knip@6.57.0:
-    resolution: {integrity: sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog==}
+  knip@6.58.0:
+    resolution: {integrity: sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -3967,14 +3967,9 @@ packages:
   parse-path@7.1.0:
     resolution: {integrity: sha512-EuCycjZtfPcjWk7KTksnJ5xPMvWGA/6i4zrLYhRG0hGvC3GPU/jGUj3Cy+ZR0v30duV3e23R95T1lE2+lsndSw==}
 
-  parse-standard-args@0.3.0:
-    resolution: {integrity: sha512-SH663jox6V7vxSZgroZJw9DgvSbcNHWOnjHjgvsPyj0/+OIbFraNJyDQbA+ATaAUIi0OGAmV27bIGUgcAEM41g==}
+  parse-standard-args@0.6.0:
+    resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
     engines: {node: '>=18.7.0'}
-    peerDependencies:
-      '@clack/prompts': '>=0.11'
-    peerDependenciesMeta:
-      '@clack/prompts':
-        optional: true
 
   parse-statements@1.0.11:
     resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
@@ -7302,7 +7297,7 @@ snapshots:
       enhanced-resolve: 5.26.1
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       eslint-plugin-es-x: 7.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
-      get-tsconfig: 4.14.7
+      get-tsconfig: 4.14.8
       globals: 15.15.0
       globrex: 0.1.2
       ignore: 5.3.2
@@ -7504,15 +7499,13 @@ snapshots:
     dependencies:
       tiny-inflate: 1.0.3
 
-  formatly@0.12.3(@clack/prompts@1.9.0):
+  formatly@0.14.0:
     dependencies:
       fd-package-json: 2.0.0
       package-manager-detector: 1.10.0
-      parse-standard-args: 0.3.0(@clack/prompts@1.9.0)
+      parse-standard-args: 0.6.0
       tinyexec: 1.5.1
       zod: 4.6.7
-    transitivePeerDependencies:
-      - '@clack/prompts'
 
   fsevents@2.3.3:
     optional: true
@@ -7523,7 +7516,7 @@ snapshots:
 
   get-github-auth-token@0.1.2: {}
 
-  get-tsconfig@4.14.7:
+  get-tsconfig@4.14.8:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
@@ -7881,10 +7874,10 @@ snapshots:
 
   klona@2.0.6: {}
 
-  knip@6.57.0(@clack/prompts@1.9.0):
+  knip@6.58.0:
     dependencies:
-      formatly: 0.12.3(@clack/prompts@1.9.0)
-      get-tsconfig: 4.14.7
+      formatly: 0.14.0
+      get-tsconfig: 4.14.8
       globster: 1.0.2
       jiti: 2.7.0
       oxc-parser: 0.162.0
@@ -7894,8 +7887,6 @@ snapshots:
       strip-json-comments: 5.0.3
       unbash: 6.0.6
       yaml: 2.9.1
-    transitivePeerDependencies:
-      - '@clack/prompts'
 
   konami-code-js@0.8.3: {}
 
@@ -8685,11 +8676,9 @@ snapshots:
     dependencies:
       protocols: 2.0.2
 
-  parse-standard-args@0.3.0(@clack/prompts@1.9.0):
+  parse-standard-args@0.6.0:
     dependencies:
       '@standard-schema/spec': 1.1.0
-    optionalDependencies:
-      '@clack/prompts': 1.9.0
 
   parse-statements@1.0.11: {}
 
