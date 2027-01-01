@@ -48713,7 +48713,7 @@ module.exports = {
 
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _actions_github__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(5560);
-/* harmony import */ var _runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(8089);
+/* harmony import */ var _runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(2690);
 
 
 await (0,_runOctoGuideAction_js__WEBPACK_IMPORTED_MODULE_1__/* .runOctoGuideAction */ .t)(_actions_github__WEBPACK_IMPORTED_MODULE_0__/* .context */ ._);
@@ -48723,7 +48723,7 @@ __webpack_async_result__();
 
 /***/ }),
 
-/***/ 8089:
+/***/ 2690:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -51718,34 +51718,31 @@ function getIDToken(aud) {
 const external_node_child_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:child_process");
 // EXTERNAL MODULE: external "node:util"
 var external_node_util_ = __nccwpck_require__(7975);
-;// CONCATENATED MODULE: ./node_modules/.pnpm/get-github-auth-token@0.1.2/node_modules/get-github-auth-token/lib/getGitHubAuthToken.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/get-github-auth-token@0.2.2/node_modules/get-github-auth-token/dist/getGitHubAuthToken.js
 
 
-async function getGitHubAuthToken_getGitHubAuthToken() {
-  if (process.env.GH_TOKEN) {
-    return { succeeded: true, token: process.env.GH_TOKEN };
-  }
-  const exec = external_node_util_.promisify(external_node_child_process_namespaceObject.exec);
-  const token = await exec("gh auth token").catch(
-    () => ({})
-  );
-  if (token.stdout) {
-    return { succeeded: true, token: token.stdout };
-  }
-  const help = await exec("gh").catch((error) => ({
-    stderr: error
-  }));
-  return {
-    error: help.stderr && `Could not run \`gh\`: ${help.stderr}` || // If stderr is "", we still ignore it and set to undefined
-    // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-    token.stderr || void 0,
-    succeeded: false
-  };
+// src/getGitHubAuthToken.ts
+async function getGitHubAuthToken() {
+	if (process.env.GH_TOKEN) return {
+		succeeded: true,
+		token: process.env.GH_TOKEN
+	};
+	if (process.env.GITHUB_TOKEN) return {
+		succeeded: true,
+		token: process.env.GITHUB_TOKEN
+	};
+	const exec = external_node_util_.promisify(external_node_child_process_namespaceObject.exec);
+	const token = await exec("gh auth token").catch(() => ({}));
+	if (token.stdout) return {
+		succeeded: true,
+		token: token.stdout.trim()
+	};
+	const help = await exec("gh").catch((error) => ({ stderr: error }));
+	return {
+		error: help.stderr && `Could not run \`gh\`: ${help.stderr}` || token.stderr || void 0,
+		succeeded: false
+	};
 }
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/get-github-auth-token@0.1.2/node_modules/get-github-auth-token/lib/index.js
-
 
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/@octokit+core@7.0.8/node_modules/@octokit/core/dist-src/index.js + 7 modules
@@ -57159,7 +57156,7 @@ var octokit_dist_bundle_VERSION = "0.0.0-development";
 
 // pkg/dist-src/octokit.js
 
-var dist_bundle_Octokit = dist_src/* Octokit */.E.plugin(
+var Octokit = dist_src/* Octokit */.E.plugin(
   plugin_rest_endpoint_methods_dist_src/* restEndpointMethods */._,
   dist_bundle/* paginateRest */.ud,
   paginateGraphQL,
@@ -57195,62 +57192,29 @@ function onSecondaryRateLimit(retryAfter, options, octokit) {
 
 
 
-var dist_bundle_App = App.defaults({ Octokit: dist_bundle_Octokit });
-var dist_bundle_OAuthApp = OAuthApp.defaults({ Octokit: dist_bundle_Octokit });
+var dist_bundle_App = App.defaults({ Octokit });
+var dist_bundle_OAuthApp = OAuthApp.defaults({ Octokit });
 
 /* v8 ignore next no need to test internals of the throttle plugin -- @preserve */
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/octokit-from-auth@0.3.2/node_modules/octokit-from-auth/lib/octokitFromAuth.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/octokit-from-auth@0.4.0/node_modules/octokit-from-auth/dist/octokitFromAuth.js
 
 
+// src/octokitFromAuth.ts
 async function octokitFromAuth(options) {
-  const auth = await retrieveAuth(options?.auth);
-  return new dist_bundle_Octokit({ ...options, auth });
+	const auth = await retrieveAuth(options?.auth);
+	return new Octokit({
+		...options,
+		auth
+	});
 }
 async function retrieveAuth(provided) {
-  if (provided) {
-    return provided;
-  }
-  if (provided === "") {
-    throw new Error("Invalid auth provided: an empty string ('').");
-  }
-  const auth = await getGitHubAuthToken_getGitHubAuthToken();
-  if (auth.succeeded) {
-    return auth.token;
-  }
-  throw new Error(
-    "Please provide an auth token (process.env.GH_TOKEN) or log in with the GitHub CLI (gh).",
-    {
-      cause: auth.error
-    }
-  );
+	if (provided) return provided;
+	if (provided === "") throw new Error("Invalid auth provided: an empty string ('').");
+	const auth = await getGitHubAuthToken();
+	if (auth.succeeded) return auth.token;
+	throw new Error("Please provide an auth token (process.env.GH_TOKEN) or log in with the GitHub CLI (gh).", { cause: auth.error });
 }
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/octokit-from-auth@0.3.2/node_modules/octokit-from-auth/lib/octokitFromAuthSafe.js
-
-
-async function octokitFromAuthSafe(options) {
-  const auth = await retrieveAuthSafe(options?.auth);
-  return new Octokit({ ...options, auth });
-}
-async function retrieveAuthSafe(provided) {
-  if (provided) {
-    return provided;
-  }
-  if (provided === "") {
-    return void 0;
-  }
-  const auth = await getGitHubAuthToken();
-  if (auth.succeeded) {
-    return auth.token;
-  }
-  return void 0;
-}
-
-
-;// CONCATENATED MODULE: ./node_modules/.pnpm/octokit-from-auth@0.3.2/node_modules/octokit-from-auth/lib/index.js
-
 
 
 ;// CONCATENATED MODULE: ./src/actors/createLocatedOctokit.ts

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.33.6](https://github.com/octoguide/bot/compare/0.33.5...0.33.6) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** update dependency octokit-from-auth to ^0.4.0 ([#901](https://github.com/octoguide/bot/issues/901)) ([e3c781d](https://github.com/octoguide/bot/commit/e3c781d794237d8d94cd4fb4cf5503587f50ad6a)), closes [#8203](https://github.com/octoguide/bot/issues/8203)
+
 ## [0.33.5](https://github.com/octoguide/bot/compare/0.33.4...0.33.5) (2026-12-17)
 
 ### Bug Fixes
