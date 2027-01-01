@@ -225,8 +225,8 @@ importers:
         specifier: ^5.0.5
         version: 5.0.5
       octokit-from-auth:
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.4.0
+        version: 0.4.0
       parse-github-url:
         specifier: ^1.0.4
         version: 1.0.4
@@ -3076,8 +3076,8 @@ packages:
     resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
     engines: {node: '>=18'}
 
-  get-github-auth-token@0.1.2:
-    resolution: {integrity: sha512-vcGCRhKNOOynlxi7j3dOrkCkxG1rxt/IbmZY9A+xXMhRAUMeIA5T4Fn0LTaPXfQWdUkOcc3DBWDvcc6dmnxmYw==}
+  get-github-auth-token@0.2.2:
+    resolution: {integrity: sha512-ari5txPwCfkad1b03rXs0r6DnOwNlP3TyjQZHrU03kK/PSLEogPDi6iKA+3AmECZk8VZC0MLx0g5auNFKRenoA==}
     engines: {node: '>=18'}
 
   get-tsconfig@4.14.8:
@@ -3862,9 +3862,9 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  octokit-from-auth@0.3.2:
-    resolution: {integrity: sha512-iCMN9Q3jLjg3V+sd3xLflRiRRZY8PPXpw+CD07L6ZvxoMj/k6OaSrUweyqxDzCZgXIe7U9+lQS1eoMCy8StMuQ==}
-    engines: {node: '>=18.3.0'}
+  octokit-from-auth@0.4.0:
+    resolution: {integrity: sha512-m1bEf1CCiLRes/VU+gbaQ+mOCzLrj4kFrWQK14w31DTR0etGj7u7AE29igyhOpUROEZDRUl3xYgi5iOyqYqSqg==}
+    engines: {node: '>=22.22.2'}
 
   octokit@5.0.5:
     resolution: {integrity: sha512-4+/OFSqOjoyULo7eN7EA97DE0Xydj/PW5aIckxqQIoFjFwqXKuFCvXUJObyJfBF9Khu4RL/jlDRI9FPaMGfPnw==}
@@ -7514,7 +7514,7 @@ snapshots:
 
   get-east-asian-width@1.7.0: {}
 
-  get-github-auth-token@0.1.2: {}
+  get-github-auth-token@0.2.2: {}
 
   get-tsconfig@4.14.8:
     dependencies:
@@ -8471,9 +8471,9 @@ snapshots:
 
   obug@3.0.0: {}
 
-  octokit-from-auth@0.3.2:
+  octokit-from-auth@0.4.0:
     dependencies:
-      get-github-auth-token: 0.1.2
+      get-github-auth-token: 0.2.2
       octokit: 5.0.5
 
   octokit@5.0.5:

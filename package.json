@@ -51,7 +51,7 @@
 		"markdownlint": "0.42.0",
 		"marked": "^18.0.12",
 		"octokit": "^5.0.5",
-		"octokit-from-auth": "^0.3.2",
+		"octokit-from-auth": "^0.4.0",
 		"parse-github-url": "^1.0.4"
 	},
 	"devDependencies": {
