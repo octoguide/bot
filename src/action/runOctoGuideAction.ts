@@ -16,6 +16,7 @@ import { outputActionReports } from "./comments/outputActionReports.ts";
 import { runCommentCleanup } from "./runCommentCleanup.ts";
 
 export async function runOctoGuideAction(context: typeof github.context) {
+	const settings = collectSettings();
 	const { payload } = context;
 	const { target, url } = collectTarget(payload);
 	if (!url) {
@@ -30,7 +31,6 @@ export async function runOctoGuideAction(context: typeof github.context) {
 	}
 
 	const entityInput = collectEntityInput(payload, target, url);
-	const settings = collectSettings();
 	const edit = collectEntityEdit(payload, entityInput);
 
 	const runRules = (entity: Entity) =>

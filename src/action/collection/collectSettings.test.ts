@@ -18,11 +18,11 @@ const mockInputs = (inputs: Record<string, string> = {}) => {
 };
 
 beforeEach(() => {
-	mockInputs();
+	mockInputs({ config: "recommended" });
 });
 
 describe("collectSettings", () => {
-	it("returns default settings when no inputs are provided", () => {
+	it("returns default settings when recommended is provided", () => {
 		const actual = collectSettings();
 
 		expect(actual).toEqual({
@@ -37,6 +37,23 @@ describe("collectSettings", () => {
 		});
 	});
 
+	it("throws an error when config is missing, even if rules are provided", () => {
+		mockInputs({ rules: '{"pr-title-conventional": true}' });
+
+		expect(() => collectSettings()).toThrow(
+			"Missing required `config` input for OctoGuide/bot. Set `with.config` to 'recommended', 'strict', or 'none'. See https://octo.guide/get-started#config.",
+		);
+	});
+
+	it.each(["strict", "none"] as const)(
+		"returns the %s config when it is provided",
+		(config) => {
+			mockInputs({ config });
+
+			expect(collectSettings().config).toBe(config);
+		},
+	);
+
 	it("throws an error when an unknown config is provided", () => {
 		mockInputs({ config: "unknown-config" });
 
@@ -46,13 +63,13 @@ describe("collectSettings", () => {
 	});
 
 	it("throws an error when the rules input is invalid JSON", () => {
-		mockInputs({ rules: "{invalid json}" });
+		mockInputs({ config: "recommended", rules: "{invalid json}" });
 
 		expect(() => collectSettings()).toThrow('Could not parse "rules" input:');
 	});
 
 	it("parses include-ais as true when it is provided as true", () => {
-		mockInputs({ "include-ais": "true" });
+		mockInputs({ config: "recommended", "include-ais": "true" });
 
 		const actual = collectSettings();
 

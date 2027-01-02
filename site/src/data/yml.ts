@@ -10,6 +10,7 @@ export const getStartedBase = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 
 name: OctoGuide
@@ -44,6 +45,7 @@ jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+-          config: recommended
 +          config: strict
           github-token: \${{ secrets.GITHUB_TOKEN }}`;
 
@@ -54,6 +56,7 @@ jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+-          config: recommended
 +          config: none
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
@@ -68,6 +71,7 @@ export const getStartedHeader = `jobs:
       - uses: OctoGuide/bot${atVersion}
         with:
 +          comment-header: "Hey! You! Listen! This is a bot message from Octoguide! 🐙"
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}`;
 
 export const getStartedFooter = `jobs:
@@ -77,6 +81,7 @@ export const getStartedFooter = `jobs:
       - uses: OctoGuide/bot${atVersion}
         with:
 +          comment-footer: "🗺️ This message was posted automatically by [OctoGuide](https://octo.guide): a bot for GitHub repository best practices."
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}`;
 
 export const getStartedRuleDisable = `jobs:
@@ -85,28 +90,37 @@ export const getStartedRuleDisable = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
 +            {
 +              "comment-meaningful": false
 +            }`;
 
-export const getRuleEnabled = (ruleName: string, config?: ConfigName) => `jobs:
+export const getRuleEnabled = (
+	ruleName: string,
+	config: ConfigName = "recommended",
+) => {
+	const configLines =
+		config === "recommended"
+			? "          config: recommended"
+			: `-          config: recommended\n+          config: ${config}`;
+
+	return `jobs:
   octoguide:
     runs-on: ubuntu-latest
     steps:
       - uses: OctoGuide/bot${atVersion}
-        with:${config ? `\n+          config: ${config}` : ""}
+        with:
+${configLines}
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
 +            {
 +              "${ruleName}": true
 +            }`;
+};
 
-export const getStartedRuleEnable = getRuleEnabled(
-	"pr-title-conventional",
-	"recommended",
-);
+export const getStartedRuleEnable = getRuleEnabled("pr-title-conventional");
 
 export const getStartedRuleNone = `jobs:
   octoguide:
@@ -114,6 +128,7 @@ export const getStartedRuleNone = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+-          config: recommended
 +          config: none
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
@@ -130,6 +145,7 @@ export const getStartedRuleOptions = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
 +            {
@@ -144,6 +160,7 @@ export const getStartedIncludeAIs = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          include-ais: "true"`;
 
@@ -154,6 +171,7 @@ export const getStartedIncludeBots = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
 +          include-bots: "true"
           github-token: \${{ secrets.GITHUB_TOKEN }}`;
 
@@ -163,6 +181,7 @@ export const getStartedIncludeAssociationsDefault = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          include-associations: "FIRST_TIMER,FIRST_TIME_CONTRIBUTOR,CONTRIBUTOR"`;
 
@@ -172,6 +191,7 @@ export const getStartedIncludeCollaborators = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          include-associations: "FIRST_TIMER,FIRST_TIME_CONTRIBUTOR,CONTRIBUTOR,COLLABORATOR,MEMBER,OWNER"`;
 
@@ -181,6 +201,7 @@ export const getStartedIncludeFirstTimers = `jobs:
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          include-associations: "FIRST_TIMER,FIRST_TIME_CONTRIBUTOR"`;
 
@@ -200,6 +221,7 @@ export const getRuleWithOptions = (ruleName: string, options: object) => {
     steps:
       - uses: OctoGuide/bot${atVersion}
         with:
+          config: recommended
           github-token: \${{ secrets.GITHUB_TOKEN }}
 +          rules: |
 ${rules}`;
